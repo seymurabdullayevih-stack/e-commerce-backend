@@ -10,5 +10,7 @@ public interface IAuthService {
 
     public DtoLoginResponse refreshToken(DtoRequestRefresh dtoRequestRefresh);
 
-    public void logOut(String token);
+    public void logOut(String accessToken, String refreshToken);
+
+
 }

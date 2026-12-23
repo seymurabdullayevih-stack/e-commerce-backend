@@ -13,5 +13,5 @@ public interface IAuthController {
 
     public DtoLoginResponse refreshToken(DtoRequestRefresh dtoRequestRefresh);
 
-    public ResponseEntity<String> logout(HttpServletRequest request);
+    public ResponseEntity<String> logout(HttpServletRequest request,DtoRequestRefresh dtoRequestRefresh);
 }

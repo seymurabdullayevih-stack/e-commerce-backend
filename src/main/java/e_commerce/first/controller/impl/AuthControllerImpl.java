@@ -41,15 +41,16 @@ public class AuthControllerImpl implements IAuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<String> logout(HttpServletRequest request) {
+    public ResponseEntity<String> logout(HttpServletRequest request,
+                                         @RequestBody DtoRequestRefresh dtoRequestRefresh) {
 
         String header = request.getHeader("Authorization");
 
         if (header == null || !header.startsWith("Bearer ")) {
             return ResponseEntity.badRequest().body("Token tapılmadı");
         }
-        String token = header.substring(7); // "Bearer " hissəsini kəs
-        authService.logOut(token);
+        String accessToken = header.substring(7); // "Bearer " hissəsini kəs
+        authService.logOut(accessToken,dtoRequestRefresh.getRefreshToken());
         return ResponseEntity.ok("Uğurla çıxış edildi");
     }
 }

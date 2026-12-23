@@ -10,6 +10,7 @@ import e_commerce.first.repository.*;
 import e_commerce.first.service.IOrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -47,6 +48,8 @@ public class OrderServiceImpl implements IOrderService {
     private OrderItemsRepository orderItemsRepository;
 
 
+
+    @Transactional
     @Override
     public DtoOrderResponse saveOrder(String userName, DtoOrderRequest request) {
 

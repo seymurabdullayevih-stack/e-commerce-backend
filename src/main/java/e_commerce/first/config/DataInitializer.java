@@ -24,6 +24,12 @@ public class DataInitializer implements CommandLineRunner {
     @Value("${app.admin.password}")
     private String adminPassword;
 
+    @Value("${app.admin.email}")
+    private String adminEmail;
+
+    @Value("${app.admin.phone}")
+    private String adminPhone;
+
     @Override
     public void run(String... args) {
         if (userRepository.findByUserName(adminUsername).isEmpty()) {
@@ -31,8 +37,8 @@ public class DataInitializer implements CommandLineRunner {
             admin.setUserName(adminUsername);
             admin.setPassword(passwordEncoder.encode(adminPassword));
             admin.setRole(Role.ADMIN);
-            admin.setEmail("seymur.abdullayev.ih@gmail.com");
-            admin.setPhone("+994506672119");
+            admin.setEmail("adminEmail");
+            admin.setPhone("adminPhone");  // deyismek gizle
             admin.setFirstName("seymur");
             admin.setLastName("abdullayev");
             userRepository.save(admin);

@@ -26,8 +26,9 @@ public class UserServiceImpl implements IUserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+
     @Override
-    public DtoResponseUser getUserInfoById(String username) {
+    public DtoResponseUser  getUserInfoById(String username) {
 
         DtoResponseUser dtoResponseUser = new DtoResponseUser();
 
@@ -49,6 +50,8 @@ public class UserServiceImpl implements IUserService {
         return dtoResponseUser;
     }
 
+
+    // ---------- UPDATE USER -----------
     @Override
     public DtoResponseUser updateUser(String userName, DtoUpdateRequestUser dtoUpdateRequestUser) {
 

@@ -40,7 +40,7 @@ public class AuthServiceImpl implements IAuthService {
     @Override
     public DtoRegisterResponse saveUser(DtoRegisterRequest dtoRegisterRequest) {
 
-        Optional<User> userOptional = userRepository.findByUserName(dtoRegisterRequest.getFirstName());
+        Optional<User> userOptional = userRepository.findByUserName(dtoRegisterRequest.getUserName());
 
         if(userOptional.isPresent()){
             throw new BaseException(new ErrorMessage(MessageType.USERNAME_ALREADY_EXISTS,null));
@@ -135,12 +135,18 @@ public class AuthServiceImpl implements IAuthService {
     }
 
     @Override
-    public void logOut(String token) {
-        BlacklistedToken blacklistedToken = new BlacklistedToken();
+    public void logOut(String accessToken, String refreshToken) {
+        BlacklistedToken blacklistedAccessToken = new BlacklistedToken();
 
-        blacklistedToken.setToken(token);
+        blacklistedAccessToken.setToken(accessToken);
 
-        blackListedtokenRepository.save(blacklistedToken);
+        blackListedtokenRepository.save(blacklistedAccessToken);
+
+
+        BlacklistedToken blacklistedRefreshToken = new BlacklistedToken();
+        blacklistedRefreshToken.setToken(refreshToken);
+
+        blackListedtokenRepository.save(blacklistedRefreshToken);
 
     }
 }

@@ -68,7 +68,7 @@ public class SecrutiyConfig {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(request ->
+                .authorizeHttpRequests( request ->
                    request.requestMatchers(AUTHENTICATE,REGISTER, "/api/v1/auth/refresh").permitAll()
                            .requestMatchers(
 
