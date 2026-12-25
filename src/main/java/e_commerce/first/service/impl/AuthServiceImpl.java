@@ -118,6 +118,10 @@ public class AuthServiceImpl implements IAuthService {
             throw new BaseException(new ErrorMessage(MessageType.TOKEN_EXPIRED,null));
         }
 
+        if (blackListedtokenRepository.existsByToken(refreshToken)) {
+            throw new BaseException(new ErrorMessage(MessageType.INVALID_REFRESH_TOKEN, null));
+        }
+
         String userName = jwtService.getUserNameByTokenRefresh(refreshToken);
 
         User userDb = userRepository.findByUserName(userName)
